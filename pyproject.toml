@@ -1,0 +1,23 @@
+[project]
+name = "friday"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "edge-tts>=7.2.8",
+    "faster-whisper>=1.2.1",
+    "huggingface-hub>=0.36.2",
+    "langchain>=0.3.28",
+    "langchain-community>=0.3.21",
+    "langchain-groq>=0.3.8",
+    "openvino>=2024.6.0",
+    "openvino-dev>=2024.6.0",
+    "optimum[openvino]>=1.25.1",
+    "pillow>=12.2.0",
+    "pyarrow==14.0.2",
+    "python-dotenv>=1.2.2",
+    "sounddevice>=0.5.5",
+    "soundfile>=0.13.1",
+    "transformers>=4.48.3",
+]
