@@ -1,13 +1,16 @@
-from stt import transcribe
-from llm import ask
-from friday import speak
+from core.stt import SpeechToText
+from core.tts import TextToSpeech
+from core.llm import LargeLanguageModel
+from core.friday import Friday
 import asyncio
 
-def main():
+async def main():
+    STT = SpeechToText()
+    TTS = TextToSpeech()
+    LLM = LargeLanguageModel()
+    friday = Friday(STT, LLM, TTS)
     while True:
-        user_query = transcribe()
-        llm_response = ask(user_query)
-        asyncio.run(speak(llm_response))
+        await friday.run()
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
