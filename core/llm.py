@@ -17,7 +17,10 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 config: RunnableConfig = {"configurable":{"thread_id": "1"}}
 
-search = TavilySearch(max_results=3)
+tavilu_search_tool = TavilySearch(
+    max_results=3,
+    topic="general"
+)
 
 @before_model
 def trim_messages(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
@@ -31,7 +34,7 @@ def trim_messages(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
     new_messages = [first_message] + recent_messages
     return {
         "messages": [
-            RemoveMessage(id=REMOVE_ALL_MESSAGES)
+            RemoveMessage(id=REMOVE_ALL_MESSAGES),
             *new_messages
         ]
     }
@@ -45,7 +48,7 @@ class LargeLanguageModel:
 
         self.agent = create_agent(
             model = self.model,
-            tools=[search],
+            tools=[tavilu_search_tool],
             middleware=[trim_messages],
             checkpointer=InMemorySaver(),
             system_prompt="""You are a voice assistant. Answer conversationally.
@@ -55,7 +58,7 @@ class LargeLanguageModel:
             - Never use bullet points or numbered lists
             - Never use markdown formatting
             - No asterisks, dashes, or special characters
-            - Only use the search tool for real-time information like news, weather, or current events
+            - Only use the search tool for current or real-time information
             - For general knowledge questions, answer directly from your own knowledge""",
         )
 
@@ -74,4 +77,5 @@ class LargeLanguageModel:
 
 if __name__=="__main__":
     model = LargeLanguageModel()
-    model.stream("What are LLM")
+    result = model.ask("What is the weather in Kathmandu")
+    print(result)
